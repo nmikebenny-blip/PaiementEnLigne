@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f5b">
+  <title>Paiement en ligne à Bujumbura</title>
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Arial,sans-serif;
+      background:#f7faf8;
+      color:#17352d
+    }
+    button,input,select,textarea{font:inherit}
+    .hero{
+      background:linear-gradient(135deg,#086f54,#14926c 55%,#e4aa39);
+      color:white;
+      padding:58px 20px
+    }
+    .container{
+      width:min(1060px,calc(100% - 32px));
+      margin:auto
+    }
+    .eyebrow{font-size:14px;opacity:.9}
+    .hero h1{
+      max-width:720px;
+      font-size:clamp(32px,5vw,52px);
+      line-height:1.08;
+      margin:10px 0 16px
+    }
+    .hero p{
+      max-width:680px;
+      line-height:1.65;
+      opacity:.95;
+      margin-bottom:25px
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);
+      gap:24px;
+      padding:35px 0
+    }
+    .card{
+      background:#fff;
+      border:1px solid #e3ebe7;
+      border-radius:18px;
+      box-shadow:0 12px 32px -18px #17352d40;
+      overflow:hidden;
+      margin-bottom:24px
+    }
+    .card-head{padding:20px 22px 12px}
+    .card-head h2{font-size:19px;margin:0}
+    .card-body{padding:12px 22px 24px}
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px
+    }
+    label{
+      display:grid;
+      gap:7px;
+      font-size:14px;
+      font-weight:600
+    }
+    label.full{grid-column:1/-1}
+    input,select,textarea{
+      width:100%;
+      border:1px solid #d4dfda;
+      border-radius:10px;
+      padding:12px 13px;
+      background:#fff;
+      color:#17352d;
+      outline:none
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:#087f5b;
+      box-shadow:0 0 0 3px #087f5b18
+    }
+    textarea{resize:vertical}
+    .button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:0;
+      border-radius:10px;
+      padding:12px 17px;
+      background:#087f5b;
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer
+    }
+    .button:hover{filter:brightness(.96)}
+    .secondary{background:#fff;color:#087052}
+    .outline{background:#fff;color:#087052;border:1px solid #b9cec6}
+    .pay{width:100%;margin-top:18px;font-size:16px}
+    .pay:disabled{opacity:.7;cursor:wait}
+    .security{
+      font-size:12px;
+      color:#71817b;
+      display:flex;
+      align-items:center;
+      gap:5px
+    }
+    .notice{
+      display:flex;
+      gap:12px;
+      padding:15px;
+      border-radius:12px;
+      background:#eef8f3;
+      border:1px solid #cce9db;
+      color:#126746
+    }
+    .notice p{
+      margin:5px 0 0;
+      color:#45655a;
+      font-size:14px;
+      line-height:1.5
+    }
+    .details{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      padding:20px 0;
+      font-size:14px
+    }
+    .details span{color:#71817b}
+    .details b{text-align:right}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+    .title-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between
+    }
+    .title-row h2{
+      display:flex;
+      align-items:center;
+      gap:8px
+    }
+    .icon-btn{
+      border:1px solid #d8e2de;
+      background:#fff;
+      border-radius:8px;
+      padding:7px;
+      cursor:pointer
+    }
+    .temp{font-size:42px;font-weight:750}
+    .temp small{
+      font-size:14px;
+      font-weight:500;
+      color:#71817b
+    }
+    .weather-meta{
+      display:flex;
+      gap:22px;
+      color:#71817b;
+      font-size:14px;
+      margin-top:12px
+    }
+    .weather-meta span{
+      display:flex;
+      align-items:center;
+      gap:6px
+    }
+    .full-button{width:100%}
+    .question p{color:#64766f;line-height:1.55}
+    .error{
+      color:#a52a22;
+      background:#fff0ee;
+      border:1px solid #f0c6c1;
+      padding:10px;
+      border-radius:9px;
+      font-size:13px;
+      margin-top:15px
+    }
+    .error-text{color:#a52a22}
+    .floating-wa{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      width:58px;
+      height:58px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#087f5b;
+      color:white;
+      box-shadow:0 10px 25px #17352d40;
+      text-decoration:none;
+      font-size:27px
+    }
+    .spin{animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:760px){
+      .grid{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      label.full{grid-column:auto}
+      .hero{padding:42px 0}
+      .actions .button{width:100%}
+      .container{width:min(100% - 24px,1060px)}
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header class="hero">
+      <div class="container">
+        <div class="eyebrow">Bujumbura · Burundi</div>
+        <h1>Payez vos pièces en ligne, en francs burundais</h1>
+        <p>
+          Mobile money, carte ou virement.
+          Cette version fonctionne en <strong>mode test</strong> :
+          aucune somme réelle n'est débitée.
+        </p>
+
+        <a class="button secondary"
+           id="heroWhatsApp"
+           target="_blank"
+           rel="noopener noreferrer">
+          💬 Discuter sur WhatsApp
+        </a>
+      </div>
+    </header>
+
+    <section class="container grid">
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Formulaire de paiement</h2>
+        </div>
+
+        <div class="card-body" id="paymentArea">
+
+          <form id="paymentForm">
+            <div class="form-grid">
+
+              <label>
+                Nom complet
+                <input name="fullName" required placeholder="Ex. Mike Ngabirano">
+              </label>
+
+              <label>
+                Téléphone
+                <input name="phone" required placeholder="+257 67 36 77 63">
+              </label>
+
+              <label class="full">
+                E-mail (optionnel)
+                <input name="email" type="email" placeholder="vous@exemple.com">
+              </label>
+
+              <label>
+                Pièce commandée
+                <input name="item" required placeholder="Ex. Filtre à huile">
+              </label>
+
+              <label>
+                Quantité
+                <input name="quantity" type="number" min="1" value="1" required>
+              </label>
+
+              <label>
+                Prix unitaire (FBU)
+                <input name="amount" type="number" min="500" step="100"
+                       required placeholder="25000">
+              </label>
+
+              <label>
+                Moyen de paiement
+                <select id="method" name="method">
+                  <option value="lumicash">Lumicash</option>
+                  <option value="ecocash">EcoCash</option>
+                  <option value="carte">Carte bancaire</option>
+                  <option value="virement">Virement bancaire</option>
+                </select>
+              </label>
+
+              <label class="full">
+                Note (optionnel)
+                <textarea name="note" rows="3"
+                  placeholder="Précisions de livraison…"></textarea>
+              </label>
+
+            </div>
+
+            <div id="error"></div>
+
+            <button class="button pay" id="payButton" type="submit">
+              💳 Payer maintenant
+            </button>
+
+            <p class="security">
+              🛡️ Validation des informations avant le traitement.
+            </p>
+          </form>
+
+        </div>
+      </div>
+
+      <aside>
+
+        <div class="card">
+          <div class="card-head title-row">
+            <h2>☀️ Météo — Bujumbura</h2>
+            <button class="icon-btn" id="refreshWeather"
+                    title="Actualiser">↻</button>
+          </div>
+
+          <div class="card-body" id="weather">
+            <p>Chargement de la météo…</p>
+          </div>
+        </div>
+
+        <div class="card question">
+          <div class="card-head">
+            <h2>Une question ?</h2>
+          </div>
+
+          <div class="card-body">
+            <p>
+              Écrivez-nous directement sur WhatsApp au
+              <strong>+257 67 36 77 63</strong>.
+            </p>
+
+            <a class="button full-button"
+               id="questionWhatsApp"
+               target="_blank"
+               rel="noopener noreferrer">
+              💬 Ouvrir le chat
+            </a>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <a class="floating-wa"
+       id="floatingWhatsApp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Discuter sur WhatsApp">💬</a>
+  </main>
+
+  <script>
+    // ==========================================================
+    // CONFIGURATION
+    // ==========================================================
+    const WHATSAPP_NUMBER = "25767367763";
+
+    // ==========================================================
+    // WHATSAPP
+    // ==========================================================
+    function whatsappLink(message) {
+      return "https://wa.me/" + WHATSAPP_NUMBER +
+             "?text=" + encodeURIComponent(message);
+    }
+
+    document.getElementById("heroWhatsApp").href =
+      whatsappLink("Bonjour, je souhaite commander des pièces.");
+
+    document.getElementById("questionWhatsApp").href =
+      whatsappLink("Bonjour, j'ai une question sur vos pièces.");
+
+    document.getElementById("floatingWhatsApp").href =
+      whatsappLink("Bonjour !");
+
+    // ==========================================================
+    // FORMAT FBU
+    // ==========================================================
+    function formatFBU(number) {
+      return new Intl.NumberFormat("fr-FR").format(number) + " FBU";
+    }
+
+    // ==========================================================
+    // PAIEMENT - MODE TEST
+    // ==========================================================
+    const instructions = {
+      lumicash:
+        "Composez *163# puis effectuez le paiement Lumicash en indiquant la référence.",
+      ecocash:
+        "Composez *151# puis effectuez le paiement EcoCash en indiquant la référence.",
+      carte:
+        "Le paiement par carte est en mode démonstration dans cette version.",
+      virement:
+        "Effectuez le virement bancaire et indiquez la référence dans la communication."
+    };
+
+    document.getElementById("paymentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const form = new FormData(this);
+      const error = document.getElementById("error");
+      const button = document.getElementById("payButton");
+
+      error.innerHTML = "";
+
+      const fullName = String(form.get("fullName") || "").trim();
+      const phone = String(form.get("phone") || "").trim();
+      const email = String(form.get("email") || "").trim();
+      const item = String(form.get("item") || "").trim();
+      const quantity = Number(form.get("quantity"));
+      const amount = Number(form.get("amount"));
+      const method = String(form.get("method"));
+      const note = String(form.get("note") || "").trim();
+
+      if (fullName.length < 2) {
+        showError("Veuillez saisir un nom valide.");
+        return;
+      }
+
+      if (!/^[+0-9\\s-]{8,20}$/.test(phone)) {
+        showError("Veuillez saisir un numéro de téléphone valide.");
+        return;
+      }
+
+      if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        showError("Veuillez saisir un e-mail valide.");
+        return;
+      }
+
+      if (item.length < 2) {
+        showError("Veuillez saisir la pièce commandée.");
+        return;
+      }
+
+      if (!Number.isInteger(quantity) || quantity < 1) {
+        showError("La quantité doit être au moins égale à 1.");
+        return;
+      }
+
+      if (!Number.isInteger(amount) || amount < 500) {
+        showError("Le prix doit être d'au moins 500 FBU.");
+        return;
+      }
+
+      button.disabled = true;
+      button.innerHTML = "⏳ Traitement...";
+
+      // Simulation d'une transaction pour le MODE TEST
+      setTimeout(function() {
+
+        const reference =
+          "PAY-" +
+          Date.now().toString(36).toUpperCase() +
+          "-" +
+          Math.random().toString(36).substring(2, 6).toUpperCase();
+
+        const total = amount * quantity;
+
+        document.getElementById("paymentArea").innerHTML = `
+          <div class="notice">
+            <div style="font-size:23px">✅</div>
+            <div>
+              <strong>Paiement en attente de confirmation</strong>
+              <p>${instructions[method]}</p>
+            </div>
+          </div>
+
+          <div class="details">
+            <span>Référence</span>
+            <b>${reference}</b>
+
+            <span>Montant total</span>
+            <b>${formatFBU(total)}</b>
+
+            <span>Moyen de paiement</span>
+            <b>${method}</b>
+          </div>
+
+          <div class="actions">
+            <a class="button"
+               href="${whatsappLink(
+                 "Bonjour, j'ai lancé un paiement. Référence " +
+                 reference + ", montant " + formatFBU(total) + "."
+               )}"
+               target="_blank"
+               rel="noopener noreferrer">
+              💬 Confirmer sur WhatsApp
+            </a>
+
+            <button class="button outline" id="newPayment">
+              Nouveau paiement
+            </button>
+          </div>
+        `;
+
+        document.getElementById("newPayment").addEventListener("click", function() {
+          location.reload();
+        });
+
+      }, 700);
+    });
+
+    function showError(message) {
+      document.getElementById("error").innerHTML =
+        '<div class="error">' + message + '</div>';
+    }
+
+    // ==========================================================
+    // METEO OPEN-METEO
+    // ==========================================================
+    async function loadWeather() {
+      const weatherBox = document.getElementById("weather");
+
+      weatherBox.innerHTML = "<p>Chargement de la météo…</p>";
+
+      try {
+        const url =
+          "https://api.open-meteo.com/v1/forecast" +
+          "?latitude=-3.3822" +
+          "&longitude=29.3644" +
+          "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
+          "&timezone=Africa%2FBujumbura";
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Météo indisponible");
+        }
+
+        const data = await response.json();
+        const current = data.current;
+
+        const labels = {
+          0:"Ciel dégagé",
+          1:"Peu nuageux",
+          2:"Partiellement nuageux",
+          3:"Couvert",
+          45:"Brouillard",
+          48:"Brouillard givrant",
+          51:"Bruine légère",
+          53:"Bruine",
+          55:"Bruine forte",
+          61:"Pluie légère",
+          63:"Pluie",
+          65:"Pluie forte",
+          80:"Averses",
+          81:"Averses fortes",
+          82:"Averses violentes",
+          95:"Orage",
+          96:"Orage avec grêle"
+        };
+
+        const label =
+          labels[current.weather_code] || "Conditions variables";
+
+        weatherBox.innerHTML = `
+          <div class="temp">
+            ${Math.round(current.temperature_2m)}°C
+            <small>${label}</small>
+          </div>
+
+          <div class="weather-meta">
+            <span>💧 ${current.relative_humidity_2m}%</span>
+            <span>💨 ${Math.round(current.wind_speed_10m)} km/h</span>
+          </div>
+        `;
+
+      } catch (error) {
+        weatherBox.innerHTML =
+          '<p class="error-text">Météo momentanément indisponible.</p>';
+      }
+    }
+
+    document.getElementById("refreshWeather")
+      .addEventListener("click", loadWeather);
+
+    loadWeather();
+
+    // Actualisation automatique toutes les 15 minutes
+    setInterval(loadWeather, 15 * 60 * 1000);
+  </script>
+</body>
+</html>
